@@ -1,0 +1,45 @@
+Test des Polices DejaVuSansMono Colorées
+==========================================
+
+Pour tester les polices colorées, installez l'une des trois variantes :
+- build/color/DejaVuSansMono-black.ttf
+- build/color/DejaVuSansMono-bordeaux.ttf
+- build/color/DejaVuSansMono-multicolor.ttf
+
+Puis ouvrez ce fichier dans un éditeur de texte qui supporte les polices colorées.
+
+Variante MULTICOLOR - Classification des caractères :
+------------------------------------------------------
+
+MAJUSCULES : ABCDEFGHIJKLMNOPQRSTUVWXYZ (couleur marine/bleu navy)
+minuscules : abcdefghijklmnopqrstuvwxyz (couleur bordeaux)
+Chiffres : 0123456789 (couleur sapin/vert forêt)
+Spéciaux : !@#$%^&*()_+-=[]{}|;':",.<>?/\`~ (couleur pourpre)
+
+Lettres accentuées :
+ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝ (majuscules = marine)
+àáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ (minuscules = bordeaux)
+
+Symboles mathématiques et monétaires :
+±×÷≤≥≠∞∑∏√∫€£¥¢ (caractères spéciaux = pourpre)
+
+Test de phrases complètes :
+---------------------------
+The Quick Brown Fox Jumps Over The Lazy Dog 1234567890
+Le Vif Renard Brun Saute Par-Dessus Le Chien Paresseux !
+Voici des chiffres : 42, 3.14159, 2024
+Prix : 19,99€ | Température : -5°C | Distance : 100km
+
+Analyse de code :
+-----------------
+function calculateSum(a, b) {
+    return a + b; // Addition de deux nombres
+}
+
+int main() {
+    printf("Hello, World!\n");
+    return 0;
+}
+
+Toutes les couleurs ont été calculées avec la même luminance perçue (L ≈ 70)
+selon la formule ITU-R BT.601 : L = 0.299*R + 0.587*G + 0.114*B

@@ -3,3 +3,7 @@ dist/
 tmp/
 /src/*.sfd~
 *.DS_Store
+
+# Claude Code files
+CLAUDE.md
+.claude/

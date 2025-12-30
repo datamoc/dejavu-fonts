@@ -308,3 +308,31 @@ condensed: $(NORMSFD)
 	cp $(TMPDIR)/DejaVuSerif-Bold.sfd.norm.narrow.norm $(TMPDIR)/DejaVuSerifCondensed-Bold.sfd.norm
 	cp $(TMPDIR)/DejaVuSerif-Italic.sfd.norm.narrow.norm $(TMPDIR)/DejaVuSerifCondensed-Italic.sfd.norm
 	cp $(TMPDIR)/DejaVuSerif-BoldItalic.sfd.norm.narrow.norm $(TMPDIR)/DejaVuSerifCondensed-BoldItalic.sfd.norm
+
+# ============================================================================
+# Color font variants for DejaVuSansMono
+# ============================================================================
+
+COLORDIR = $(BUILDDIR)/color
+SANSMONO_BASE = $(BUILDDIR)/DejaVuSansMono.ttf
+
+# Color variants to generate
+COLOR_VARIANTS = black bordeaux multicolor
+
+# Output files
+COLOR_FONTS = $(foreach variant,$(COLOR_VARIANTS),$(COLORDIR)/DejaVuSansMono-$(variant).ttf)
+
+# Python script for adding color tables
+ADD_COLOR = python $(SCRIPTSDIR)/add_color_tables.py
+
+# Phony target
+.PHONY: color-fonts
+
+# Build all color variants
+color-fonts: $(COLOR_FONTS)
+
+# Rule to create color variant from base TTF
+$(COLORDIR)/DejaVuSansMono-%.ttf: $(SANSMONO_BASE) $(SCRIPTSDIR)/add_color_tables.py
+	@echo "[COLOR] Creating $* variant => $@"
+	@install -d $(dir $@)
+	$(ADD_COLOR) $< $@ $*

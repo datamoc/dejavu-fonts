@@ -1,0 +1,131 @@
+Test de Détection de Typosquatting - Lettres Non-Latines
+==========================================================
+
+IMPORTANT: Ouvrez ce fichier avec la police DejaVuSansMono-multicolor.ttf
+Les lettres NON-LATINES apparaissent en ORANGE VIF (L~120) - beaucoup plus vif!
+Les lettres latines apparaissent dans les couleurs normales (L~70).
+
+1. Caractère "C" - Latin vs Cyrillique
+---------------------------------------
+
+Latin C (majuscule)    : U+0043 = C  (marine/bleu)
+Cyrillique S (majuscule): U+0421 = С  (ORANGE VIF!)
+
+Test visuel:
+Capitale C : U+0421   <- Ceci devrait être ORANGE (cyrillique)
+Capitale C : C        <- Ceci devrait être BLEU (latin)
+
+Phrase mixte (attention au typosquatting!):
+Сeci est un test <- Le premier "C" est cyrillique (ORANGE)
+Ceci est un test <- Le premier "C" est latin (BLEU)
+
+
+2. Caractère "c" - Latin vs Cyrillique
+---------------------------------------
+
+Latin c (minuscule)    : U+0063 = c  (bordeaux)
+Cyrillique es (minuscule): U+0441 = с  (ORANGE VIF!)
+
+Test visuel:
+Minuscule c : U+0441   <- Ceci devrait être ORANGE (cyrillique)
+Minuscule c : c        <- Ceci devrait être BORDEAUX (latin)
+
+
+3. Autres caractères homographes dangereux
+-------------------------------------------
+
+Latin A vs Cyrillique A:
+A (latin U+0041) <- BLEU
+А (cyrillique U+0410) <- ORANGE
+
+Latin a vs Cyrillique a:
+a (latin U+0061) <- BORDEAUX
+а (cyrillique U+0430) <- ORANGE
+
+Latin E vs Cyrillique IE:
+E (latin U+0045) <- BLEU
+Е (cyrillique U+0415) <- ORANGE
+
+Latin e vs Cyrillique ie:
+e (latin U+0065) <- BORDEAUX
+е (cyrillique U+0435) <- ORANGE
+
+Latin O vs Cyrillique O:
+O (latin U+004F) <- BLEU
+О (cyrillique U+041E) <- ORANGE
+
+Latin o vs Cyrillique o:
+o (latin U+006F) <- BORDEAUX
+о (cyrillique U+043E) <- ORANGE
+
+Latin P vs Cyrillique R:
+P (latin U+0050) <- BLEU
+Р (cyrillique U+0420) <- ORANGE
+
+Latin p vs Cyrillique r:
+p (latin U+0070) <- BORDEAUX
+р (cyrillique U+0440) <- ORANGE
+
+
+4. Attaques de typosquatting réelles
+-------------------------------------
+
+Site légitime:
+microsoft.com    <- Tout en couleurs latines
+
+Sites malveillants (caractères cyrilliques):
+miсrosoft.com    <- "c" cyrillique (ORANGE!)
+microsоft.com    <- "o" cyrillique (ORANGE!)
+miсrosоft.com    <- "c" et "o" cyrilliques (ORANGE!)
+
+Autre exemple:
+google.com       <- Tout en couleurs latines
+gооgle.com       <- Deux "o" cyrilliques (ORANGE!)
+
+
+5. Lettres grecques (aussi en ORANGE)
+--------------------------------------
+
+Latin A vs Grec Alpha majuscule:
+A (latin U+0041) <- BLEU
+Α (grec U+0391) <- ORANGE
+
+Latin o vs Grec omicron:
+o (latin U+006F) <- BORDEAUX
+ο (grec U+03BF) <- ORANGE
+
+
+6. Résumé des couleurs
+-----------------------
+
+Couleur          | Type de caractère        | Luminance | Exemple
+-----------------|--------------------------|-----------|--------
+BORDEAUX         | Minuscules latines       | L~70      | abc
+MARINE (bleu)    | Majuscules latines       | L~70      | ABC
+SAPIN (vert)     | Chiffres                 | L~70      | 123
+POURPRE          | Caractères spéciaux      | L~70      | !@#
+ORANGE VIF       | Lettres NON-LATINES      | L~120     | АБВ αβγ
+
+La couleur ORANGE VIF est BEAUCOUP PLUS LUMINEUSE (70% plus claire) pour
+attirer immédiatement l'attention sur les caractères suspects!
+
+
+7. Test de sécurité pratique
+-----------------------------
+
+URL apparemment sûre mais avec typosquatting:
+https://www.miсrosoft.com/login
+                 ↑
+         Ceci devrait être ORANGE (c cyrillique U+0441)
+
+URL réellement sûre:
+https://www.microsoft.com/login
+                 ↑
+         Ceci devrait être BORDEAUX (c latin U+0063)
+
+
+Instructions:
+- Installez DejaVuSansMono-multicolor.ttf
+- Ouvrez ce fichier dans votre éditeur
+- Vérifiez que les caractères cyrilliques/grecs sont bien en ORANGE VIF
+- Les caractères latins doivent être dans les autres couleurs (bordeaux/marine/etc.)

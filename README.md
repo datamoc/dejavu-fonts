@@ -41,6 +41,52 @@ See [`status.txt`](./status.txt) for more information.
 All fonts are also available as subset forms called **DejaVu LGC**,
 which include only the Latin, Greek and Cyrillic scripts.
 
+### Color Font Variants (Security Feature)
+
+**DejaVu Sans Mono** is available in color variants with built-in **typosquatting detection**:
+
+* **DejaVuSansMono-Black.ttf** - All characters in black
+* **DejaVuSansMono-Bordeaux.ttf** - All characters in bordeaux
+* **DejaVuSansMono-Multicolor.ttf** - Multi-color with security features
+
+#### Multicolor Variant - Character Classification
+
+The multicolor variant uses different colors to classify character types and **detect security threats**:
+
+| Color | Character Type | Count | Use Case |
+|-------|----------------|-------|----------|
+| Bordeaux | Latin lowercase (a-z) | 311 | Normal text |
+| Marine (blue) | Latin uppercase (A-Z) | 313 | Normal text |
+| Sapin (green) | Digits (0-9) | 40 | Numbers |
+| Pourpre (purple) | Special characters | 1877 | Punctuation, symbols |
+| **Orange (BRIGHT)** | **Non-Latin letters** | **781** | **Security warning** |
+
+#### Security: Typosquatting Detection
+
+The **orange color** (114% brighter than other colors) immediately highlights non-Latin letters that visually resemble Latin characters, helping detect:
+
+- **Cyrillic homographs**: С (U+0421) vs C (U+0043), с (U+0441) vs c (U+0063)
+- **Greek homographs**: Α (U+0391) vs A (U+0041), ο (U+03BF) vs o (U+006F)
+- **Domain spoofing**: `miсrosoft.com` (Cyrillic 'с') appears with orange 'с'
+
+Example:
+```
+microsoft.com   ← All Latin characters (normal colors)
+miсrosoft.com   ← Cyrillic 'с' appears in BRIGHT ORANGE
+```
+
+#### Building Color Fonts
+
+```bash
+make color-fonts
+```
+
+Generated fonts are in `build/color/`.
+
+#### Testing
+
+See `test-typosquatting.txt` for examples of typosquatting detection.
+
 For license information, see [`LICENSE`](./LICENSE).
 Latest changes are described in [`NEWS`](./NEWS).
 All authors are credited  in [`AUTHORS`](./AUTHORS).
